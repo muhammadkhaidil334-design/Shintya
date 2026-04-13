@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Shintya ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+}
+
+.container {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: fadeIn 2s ease-in-out;
+}
+
+h1 {
+  font-size: 45px;
+  text-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+p {
+  font-size: 20px;
+  margin: 20px;
+  line-height: 1.6;
+}
+
+.buttons {
+  margin-top: 30px;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+#yes {
+  background: white;
+  color: #ff4d6d;
+}
+
+#no {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+  position: absolute;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.heart {
+  position: absolute;
+  top: -10px;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(60%);}
+  to {opacity: 1; transform: translateY(-50%);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Hai Shintya ❤️</h1>
+
+  <p>
+    Aku gak tau sejak kapan,<br>
+    tapi kamu selalu jadi alasan aku senyum.
+  </p>
+
+  <p>
+    Jadi… kamu mau gak jadi milikku? 💖
+  </p>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">Yes 💖</button>
+    <button id="no" onmouseover="moveNo()">No 😝</button>
+  </div>
+</div>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function yesClick() {
+  document.body.innerHTML = "<h1 style='margin-top:40vh;'>YEEY ❤️ SEKARANG KAMU MILIKKU 💖</h1>";
+}
+
+function moveNo() {
+  const no = document.getElementById("no");
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  no.style.left = x + "px";
+  no.style.top = y + "px";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
